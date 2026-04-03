@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html>
+  <heard>
+    <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  background-color:red;
+  text-align: center;
+}
+playlist{
+  text-align:center ;
+}
+h1{
+  margin:0;
+  border-bottom: 5px solid #0122FF;
+  border-radius:20px;
+  font-family:Arial;
+  color:black;
+  text-align:center;
+  background: linear-gradient(135deg, #47BAFF,#FF0D36, #01FF01);
+  padding:10px;
+}
+h2{
+  background-color:blue;
+  color:white;
+  border-radius:10px;
+  width: 200px;
+  margin:10px;
+  padding:10px;
+  font-weight:bold;
+  
+}
+/* BOX */
+.container{
+  padding:50px;
+}
+
+/* BOUTON */
+button{
+  padding:10px;
+  margin:50%px;
+  border:none;
+  border-radius:10px;
+  background:white;
+  color:#0113FF;
+  text-align:center;
+}
+
+/* MESSAGE */
+#message{
+  display:none;
+  margin-top:15px;
+}
+
+/* POPUP */
+#popup{
+  display:none;
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.7);
+}
+/* Style ho an'ny playlist rehetra */
+  .playlist {
+    width: 500px;
+    text-align: center;
+  }
+
+  .playlist h2 {
+    text-align: center;
+  }
+
+  .playlist ul {
+    list-style: none; /* manala bullet default */
+    padding: 0;
+  }
+
+  .playlist li {
+    padding: 10px 50px 10px 25px; /* toerana ho an'ny # */
+    margin: 20px 0;
+    background-color: #02FF15;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+    position: relative; /* ilaina ho an'ny ::before */
+  }
+
+  .playlist li::before {
+    content: "🎶 "; /* aseho eo alohany ny # */
+    color: red;
+    font-weight: bold;
+    position: absolute;
+    left: 10px;
+  }
+
+  .playlist li:hover {
+    background-color: #5990FF;
+  }
+
+  audio, video {
+    width: 100%;
+    margin-top: 10px;
+    border-radius: 5px;
+  }
+
+#popupContent{
+  background:,white;
+  color:black;
+  padding:20px;
+  border-radius:10px;
+  width:80%;
+  margin:100px auto;
+}
+
+/* CHAT */
+#chat{
+  height:200px;
+  overflow:auto;
+  border:1px solid white;
+  margin-top:10px;
+  padding:5px;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>📒PAGE D'AMOUR📒</h1><br><br>
+
+<!-- BOUTON MESSAGE -->
+<button onclick="showMsg()">Message🔽</button>
+<button onclick="closeMsg()">close🔼</button>
+
+<p id="message">
+💌 Tiako ianao mihoatra noho ny zavatra rehetra ❤️
+</p>
+
+<!-- BOUTON POPUP -->
+<button onclick="openPopup()">📤Ouvrir text📤</button>
+
+<!-- VIDEO -->
+<br><br>
+<video id="vid" width="500" controls>
+  <source src="Namana .mp4" type="video/mp4">
+</video>
+
+<br><br><br>
+
+<!-- Playlist hira -->
+<div class="playlist" id="musicPlaylist">
+  <h2>🎧TOUT MUSIC🎧</h2>
+  <ul>
+    <li data-src="Audio1.mp3">Lion_Hill_x_Ceasar_x_Ljo_-_VERA_REKA_[Lyrics](128k)</li>
+    <li data-src="Audio2.mp3">CEASAR_-_AZO__Clip_Officiel_(128k)</li>
+    <li data-src="Audio3.mp3">Ratoljah_in___FARANY_SISA__réalisé_par_Skt_Safidy__beat_by_J4DEN(128k)</li>
+    <li data-src="Audio4.mp3">hisaraka</li>
+  </ul>
+  <audio id="audioPlayer" controls>
+    <source src="" type="audio/mp3">
+    Tsy afaka milalao audio ny navigateur-nao.
+  </audio>
+</div>
+
+<!-- BOT -->
+<h3>🤖 Bot Amour</h3>
+
+<div id="chat"></div>
+
+<input id="input" placeholder="Soraty...">
+<button onclick="send()">▶️</button>
+
+</div>
+
+<!-- POPUP -->
+<div id="popup" onclick="closePopup()">
+  <div id="popupContent">
+    💖 Ianao no zava-dehibe indrindra amiko 💖<br><br>
+    IANAO IHANY ❤️<br>
+
+                              (Couplet 1)<br><br>
+Indraindray aho mangina, tsy mahita izay holazaina,
+Fa ao anaty foko ao, ianao ihany no mibahana,
+Na misy aza ny ahiahy sy ny eritreritra mandalo,
+Tsy miova izany foko izany, fa ianao ihany no ao.<br>
+
+                             (Couplet 2)<br><br>
+Tsy lavorary aho, mety diso indraindray,
+Fa ny fitiavako anao tsy mba sandoka na oviana,
+Raha sendra manahy ianao hoe mety handao aho,
+Tsarovy fa eto aho, tsy handeha lavitra anao.<br>
+
+                           (Refrain)<br><br>
+Ianao ihany no tiako, ianao no fiainako,<br>
+Na ho sarotra aza ny lalana tsy hiala aminao aho,<br>
+Aza matahotra ianao, fa eto foana aho,<bt>
+Ny foko sy ny aiko, efa natolotro ho anao.<br>
+
+                         (Couplet 3)<br><br>
+Raha sendra mangina aho tsy midika tsy tia,<br>
+Fa ny foko feno loatra ka tsy mahita teny hivoaka,<br>
+Aza mieritreritra ratsy, aza misalasala,<br>
+Fa ianao ihany no ao anatiko mandrakizay.<br>
+
+                                (Pont)<br><br>
+Raha misy fahadisoako, vonona aho hanitsy,<br>
+Tsy te hahavery anao aho, ianao no zava-dehibe,<br>
+Aleoko mijanona eto hiady ho an’ny fitiavantsika,<br>
+Toy izay handeha handao ka hanenina mandrakizay.<br>
+
+                            (Refrain)<br><br>
+Ianao ihany no tiako, ianao no fiainako,<br>
+Na ho sarotra aza ny lalana tsy hiala aminao aho,<br>
+Aza matahotra ianao, fa eto foana aho,<>
+Ny foko sy ny aiko, efa natolotro ho anao ❤️<br>
+  </div>
+</div>
+
+<script>
+
+/* MESSAGE */
+function showMsg(){
+  document.getElementById("message").style.display="block";
+}
+function closeMsg(){
+  document.getElementById("message").style.display="none";
+}
+
+/* POPUP */
+function openPopup(){
+  document.getElementById("popup").style.display="block";
+}
+function closePopup(){
+  document.getElementById("popup").style.display="none";
+}
+// Audio playlist
+  const audioPlayer = document.getElementById("audioPlayer");
+  const audioTracks = document.querySelectorAll("#musicPlaylist li");
+
+  audioTracks.forEach(track => {
+    track.addEventListener("click", () => {
+      const src = track.getAttribute("data-src");
+      audioPlayer.src = src;
+      audioPlayer.play();
+    });
+  });
+
+/* BOT */
+function send(){
+  let input=document.getElementById("input");
+  let text=input.value.toLowerCase();
+  let chat=document.getElementById("chat");
+
+  if(text=="") return;
+
+  chat.innerHTML += "<p>👤"+text+"</p>";
+
+  let reply="Tiako ianao";
+
+  if(text.includes("bonjour")){
+    reply=" bonjour cherie💖";
+  }
+  else if(text.includes("tena tia ahy")){
+    reply="Eny tiako ianao!Myh💝";
+  }
+  else if(text.includes("video")){
+    reply="🎬 Jereo ilay vidéo etsy ambony";
+  }
+
+  chat.innerHTML += "<p>🤖"+reply+"</p>";
+
+  input.value="";
+  chat.scrollTop=chat.scrollHeight;
+}
+
+</script>
+
+</body>
+</html>
